@@ -1,0 +1,46 @@
+import { Button } from "@agent-ui/ui/button"
+import { ComponentPreview } from "@/components/docs/component-preview"
+
+## Create a project
+
+Start with Next.js 16, Tailwind CSS, and the App Router.
+
+```bash
+npx create-next-app@latest my-agent --ts --tailwind --app
+cd my-agent
+```
+
+## Add the components
+
+Copy the components you need into your project. They are yours to edit.
+
+```bash
+npx shadcn@latest add button card badge
+cp -R components/agent ./components/agent
+```
+
+## Embed components
+
+MDX pages can import and render any server- or client-compatible React component. This preview is rendered directly by this document:
+
+<ComponentPreview title="Live component from MDX">
+  <Button>Start a new thread</Button>
+</ComponentPreview>
+
+```mdx
+import { Button } from "@agent-ui/ui/button"
+
+<Button>Start a new thread</Button>
+```
+
+## Render the shell
+
+Compose the shell with your own transport and persistence layer.
+
+```tsx
+import { AgentShell } from "@/components/agent/agent-shell"
+
+export default function Page() {
+  return <AgentShell />
+}
+```

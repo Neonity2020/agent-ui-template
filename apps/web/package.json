@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
+    "dev:local": "NEXT_PUBLIC_PI_RUNNER_URL=http://127.0.0.1:4242/v1/prompt next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint . --ignore-pattern .next",
@@ -14,7 +15,10 @@
     "@agent-ui/ui": "workspace:*",
     "@ai-sdk/openai-compatible": "^3.0.30",
     "@ai-sdk/react": "^4.0.69",
+    "@mdx-js/loader": "^3.1.1",
+    "@mdx-js/react": "^3.1.1",
     "@neondatabase/serverless": "^1.1.0",
+    "@next/mdx": "^16.2.10",
     "ai": "^7.0.66",
     "better-auth": "^1.6.29",
     "drizzle-orm": "^0.45.2",
@@ -27,6 +31,7 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.2.1",
+    "@types/mdx": "^2.0.14",
     "@types/node": "22.19.19",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",

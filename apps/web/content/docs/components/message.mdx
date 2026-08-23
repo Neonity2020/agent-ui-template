@@ -1,0 +1,14 @@
+## Usage
+
+Messages accept arbitrary children so streamed text, markdown, and tool output can share one timeline.
+
+```tsx
+<Message role="assistant">
+  <MessageContent>{content}</MessageContent>
+  <MessageActions />
+</Message>
+```
+
+## Streaming
+
+Append text inside `MessageContent` and keep transport state outside the visual component.

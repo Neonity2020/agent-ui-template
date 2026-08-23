@@ -4,7 +4,7 @@ import { AgentComposer } from "@/components/agent-composer"
 import { Badge } from "@agent-ui/ui/badge"
 import { Button } from "@agent-ui/ui/button"
 
-const threads = ["Build the onboarding flow", "Fix streaming messages", "Review API contracts"]
+const threads = ["Build the onboarding flow", "Fix streaming messages", "Review API contracts", "Agent UI 系统开发"]
 
 export function AgentPreview() {
   return (
@@ -13,7 +13,7 @@ export function AgentPreview() {
         <div className="flex gap-1.5" aria-hidden="true"><i /><i /><i /></div>
         <div className="mx-auto flex items-center gap-2 text-xs text-muted-foreground"><GitBranch className="size-3.5" />main</div>
       </div>
-      <div className="grid min-h-[540px] md:grid-cols-[220px_1fr]">
+      <div className="grid min-h-135 md:grid-cols-[220px_1fr]">
         <aside className="hidden border-r bg-muted/30 p-3 md:block">
           <Button variant="outline" className="mb-4 w-full justify-start"><Plus />New thread</Button>
           <p className="mb-2 px-2 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">Recent</p>

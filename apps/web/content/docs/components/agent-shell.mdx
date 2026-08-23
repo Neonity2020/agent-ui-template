@@ -1,0 +1,15 @@
+## Usage
+
+The shell owns layout only. Bring your own agent runtime, state, and API calls.
+
+```tsx
+<AgentShell
+  threads={threads}
+  activeThreadId={activeId}
+  onThreadChange={setActiveId}
+/>
+```
+
+## Responsive behavior
+
+The thread rail collapses below the desktop breakpoint while the conversation remains the primary surface.
