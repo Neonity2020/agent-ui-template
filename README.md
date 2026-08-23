@@ -6,7 +6,9 @@ A pnpm monorepo with Next.js 16 and shadcn/ui for agent products.
 
 ```
 ├── apps/
-│   └── web/            # Next.js app (landing page, docs, agent workspace preview)
+│   ├── web/            # Next.js app and Electron renderer
+│   ├── desktop/        # Electron shell and local Codex App Server bridge
+│   └── local-runner/   # Local Pi SDK runner
 ├── packages/
 │   └── ui/             # @agent-ui/ui — shared shadcn/ui primitives and cn helper
 ├── pnpm-workspace.yaml
@@ -34,6 +36,22 @@ pnpm dev
 ```
 
 Open `http://localhost:3000`.
+
+### Desktop app
+
+The Electron app uses the locally installed and authenticated Codex CLI. Run `codex login` once, then start both the Next.js renderer and Electron shell:
+
+```bash
+pnpm dev:desktop
+```
+
+Build the standalone renderer and unpacked desktop application with:
+
+```bash
+pnpm build:desktop
+```
+
+The initial bridge is intentionally read-only: each prompt runs in an ephemeral empty directory with approvals disabled. The selected workspace is currently presentation-only until diff review and explicit write approvals are implemented.
 
 ## Authentication
 

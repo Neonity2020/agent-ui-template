@@ -1,0 +1,50 @@
+{
+  "name": "@agent-ui/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/main.mjs",
+  "scripts": {
+    "dev": "electron .",
+    "build": "electron-builder --dir",
+    "package": "electron-builder",
+    "check": "node --check src/main.mjs && node --check src/preload.mjs && node --check src/codex-bridge.mjs"
+  },
+  "devDependencies": {
+    "electron": "^39.2.7",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.agentui.codexdesktop",
+    "productName": "Codex Desktop",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../web/.next/standalone",
+        "to": "renderer"
+      },
+      {
+        "from": "../web/.next/static",
+        "to": "renderer/apps/web/.next/static"
+      },
+      {
+        "from": "../web/public",
+        "to": "renderer/apps/web/public"
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.developer-tools",
+      "target": ["dmg", "zip"]
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "linux": {
+      "category": "Development",
+      "target": "AppImage"
+    }
+  }
+}

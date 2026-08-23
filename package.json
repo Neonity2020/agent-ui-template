@@ -8,8 +8,10 @@
   },
   "scripts": {
     "dev": "pnpm --filter @agent-ui/web dev",
+    "dev:desktop": "pnpm --parallel --stream --filter @agent-ui/web --filter @agent-ui/desktop run dev",
     "dev:local": "pnpm --parallel --stream --filter @agent-ui/web --filter @agent-ui/local-runner run dev:local",
     "build": "pnpm --filter @agent-ui/web build",
+    "build:desktop": "pnpm --filter @agent-ui/web build && pnpm --filter @agent-ui/desktop build",
     "start": "pnpm --filter @agent-ui/web start",
     "lint": "eslint .",
     "test": "pnpm -r test",
