@@ -71,6 +71,22 @@ body {
 button, a { -webkit-tap-highlight-color: transparent; }
 code, pre { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
 
+.doc-content > h2 {
+  margin-top: 3rem;
+  scroll-margin-top: 6rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.doc-content > h2:first-child { margin-top: 0; }
+.doc-content > p { margin-top: 0.75rem; line-height: 1.75rem; color: var(--muted-foreground); }
+.doc-content > ul { margin-top: 0.75rem; list-style: disc; padding-left: 1.5rem; color: var(--muted-foreground); }
+.doc-content > ul li + li { margin-top: 0.375rem; }
+.doc-content a { color: var(--foreground); text-decoration: underline; text-underline-offset: 4px; }
+.doc-content :not(pre) > code { border-radius: 0.25rem; background: var(--muted); padding: 0.125rem 0.375rem; font-size: 0.875em; color: var(--foreground); }
+.doc-code-block { position: relative; margin-top: 1.25rem; overflow: hidden; border: 1px solid var(--border); border-radius: 0.5rem; background: color-mix(in oklab, var(--muted) 40%, transparent); }
+.doc-code-block pre { overflow-x: auto; padding: 1rem 3rem 1rem 1rem; font-size: 0.875rem; line-height: 1.5rem; }
+
 .hero-grid {
   background-image:
     linear-gradient(to right, color-mix(in oklab, var(--border) 45%, transparent) 1px, transparent 1px),

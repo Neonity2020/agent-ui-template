@@ -1,0 +1,70 @@
+import { AgentComposer } from "@/components/agent-composer"
+
+## Usage
+
+Keep the visual composer controlled. The selected value contains the exact provider instance routing key and model slug.
+
+`AgentComposer` is a `"use client"` component in the web app sources — no package install needed, it works in app routes and MDX pages alike.
+
+```tsx
+import { useState } from "react"
+
+import { AgentComposer } from "@/components/agent-composer"
+import { providerCatalog, type ModelSelection } from "@/lib/provider-catalog"
+
+function ChatComposer() {
+  const [selection, setSelection] = useState<ModelSelection>({
+    instanceId: "codex",
+    model: "gpt-5.4",
+  })
+
+  return (
+    <AgentComposer
+      selection={selection}
+      providers={providerCatalog}
+      onSelectionChange={setSelection}
+      onSubmit={({ prompt, files, selection }) => sendMessage(prompt, files, selection)}
+    />
+  )
+}
+```
+
+### Live example
+
+The component below runs inline with the built-in `providerCatalog`. Try switching providers — the picker keeps its own model selection per instance.
+
+<AgentComposer />
+
+## Provider switching
+
+The picker groups models by provider instance and remembers the last selected model for each instance, matching the T3 Code interaction model.
+
+```ts
+type ModelSelection = {
+  instanceId: string
+  model: string
+}
+```
+
+## Provider catalog
+
+Pass runtime-reported providers in production. Each instance owns its availability and model list, so custom accounts never leak models into another provider.
+
+```ts
+type AgentModel = {
+  id: string
+  name: string
+  description: string
+  badges?: string[]
+}
+
+type AgentProvider = {
+  instanceId: string
+  driver: string
+  name: string
+  status: "ready" | "unavailable"
+  models: AgentModel[]
+}
+```
+
+For development and this docs page, `providerCatalog` in `@/lib/provider-catalog` ships a static catalog and computes a `defaultSelection` from the first ready provider.
